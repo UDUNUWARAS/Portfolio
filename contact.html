@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact - Portfolio</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="animated">
+        <a href="index.html" class="logo">Portfolio</a>
+
+        <nav class="navbar">
+          <a href="index.html">home</a>
+          <a href="about.html">about</a>
+          <a href="services.html">services</a>
+          <a href="projects.html">projects</a>
+          <a href="contact.html" class="active">contact</a>
+        </nav>
+      </header>
+
+      <section class="contact animated" id="contact">
+        <div class="contact-content">
+          <h1 class="section-title">Get In Touch</h1>
+          <p class="section-subtitle">Let's Work Together</p>
+
+          <div class="contact-grid">
+            <div class="contact-info">
+              <h2>Contact Information</h2>
+              <p>
+                Feel free to reach out to me for any inquiries or collaboration
+                opportunities.
+              </p>
+
+              <div class="contact-details">
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <i class="ri-mail-line"></i>
+                  </div>
+                  <div class="contact-text">
+                    <h3>Email</h3>
+                    <p>dilansriyanthaudunuwara@gmail.com</p>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <i class="ri-phone-line"></i>
+                  </div>
+                  <div class="contact-text">
+                    <h3>Phone</h3>
+                    <p>+94 76 486 0982</p>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <i class="ri-map-pin-line"></i>
+                  </div>
+                  <div class="contact-text">
+                    <h3>Location</h3>
+                    <p>Colombo, Sri Lanka</p>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <i class="ri-time-line"></i>
+                  </div>
+                  <div class="contact-text">
+                    <h3>Availability</h3>
+                    <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="social-links">
+                <h3>Connect With Me</h3>
+                <div class="social-icons">
+                  <a href="https://github.com/UDUNUWARAS"
+                    ><i class="ri-github-fill"></i>
+                  </a>
+                  <a href="www.linkedin.com/in/dilan-sriyantha-6933a621"
+                    ><i class="ri-linkedin-box-fill"></i
+                  ></a>
+
+                  <a
+                    href="https://web.facebook.com/dilan.sriyantha.96/"
+                    target="_blank"
+                    ><i class="ri-facebook-box-fill"></i
+                  ></a>
+                  <a
+                    href="https://www.instagram.com/dilan_sriyantha_udunuwara_/?igsh=dHo3d3kwaDhmanV1#"
+                    target="_blank"
+                    ><i class="ri-instagram-line"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-form-container">
+              <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                  <label for="name">Your Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="from_name"
+                    placeholder="John Doe"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Your Email</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="from_email"
+                    placeholder="john@example.com"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="subject">Subject</label>
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    placeholder="How can I help you?"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="message">Message</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    placeholder="Your message here..."
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn submit-btn">
+                  Send Message <i class="ri-send-plane-fill"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+      (function () {
+        // Initialize EmailJS with your Public Key
+        emailjs.init("HnwJcM03QyapeUlvM");
+      })();
+
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const submitBtn = this.querySelector(".submit-btn");
+          const originalHTML = submitBtn.innerHTML;
+
+          // Show loading state
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = 'Sending... <i class="ri-loader-4-line"></i>';
+
+          // Get form values
+          const templateParams = {
+            from_name: document.getElementById("name").value,
+            from_email: document.getElementById("email").value,
+            subject: document.getElementById("subject").value,
+            message: document.getElementById("message").value,
+          };
+
+          console.log("Sending email with params:", templateParams);
+
+          // Send email using EmailJS
+          emailjs
+            .send("service_367cpau", "template_2hfncs5", templateParams)
+            .then(function (response) {
+              console.log("SUCCESS!", response.status, response.text);
+              alert(
+                "✅ Message sent successfully! I will get back to you soon."
+              );
+              document.getElementById("contactForm").reset();
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalHTML;
+            })
+            .catch(function (error) {
+              console.error("FAILED...", error);
+              alert(
+                "❌ Failed to send message. Error: " + JSON.stringify(error)
+              );
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalHTML;
+            });
+        });
+    </script>
+  </body>
+</html>
